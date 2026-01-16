@@ -1,0 +1,281 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: white;
+  color: var(--text-dark);
+}
+
+
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 36px !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.fade-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.fade-delay-2 {
+  animation-delay: 0.25s;
+}
+
+.fade-delay-3 {
+  animation-delay: 0.4s;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+.float:hover {
+  transform: translateY(-10px);
+}
+
+/* Navbar links */
+.nav-link {
+  font-weight: 500;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  color: var(--green);
+}
+
+/* Schedule a Demo button */
+.demo-btn {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 2px solid var(--navy);
+  background: transparent;
+  font-weight: 600;
+  color: var(--navy);
+  transition: all 0.25s ease;
+}
+
+.demo-btn:hover {
+  background: var(--navy);
+  color: white;
+}
+
+input:focus {
+  outline: none;
+  border-color: #083b44;
+  box-shadow: 0 0 0 1px #083b44;
+}
+
+/* Primary CTA (green) */
+.cta-primary {
+  background: var(--green);
+  border: none;
+  border-radius: 999px;
+  padding: 14px 36px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #002b1b;
+  min-width: 160px;
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* Hover */
+.cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(29, 216, 130, 0.35);
+  filter: brightness(1.02);
+}
+
+/* Active / press */
+.cta-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(29, 216, 130, 0.25);
+}
+
+/* Focus (keyboard accessibility) */
+.cta-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(29, 216, 130, 0.45);
+}
+
+
+.c-logos_marquee-container {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.c-logos_marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  width: max-content;
+  animation: logos-marquee 30s linear infinite;
+}
+
+/* Pause on hover */
+.c-logos_marquee-container:hover .c-logos_marquee-track {
+  animation-play-state: paused;
+}
+
+.c-logo {
+  height: 24px;
+  opacity: 0.95;
+  white-space: nowrap;
+}
+
+/* Smooth, subtle motion */
+@keyframes logos-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* SECTION */
+.features-section {
+  background: #ffffff;
+  padding: 120px 0;
+}
+
+/* HEADER */
+.features-header {
+  max-width: 720px;
+  margin-bottom: 72px;
+}
+
+.features-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #162b63;
+}
+
+.features-title {
+  margin-top: 16px;
+  font-size: 48px;
+  line-height: 1.15;
+  color: #162b63;
+}
+
+/* GRID */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+/* CARD */
+.feature-card {
+  background: #ffffff;
+  border: 1px solid #e6eaf2;
+  border-radius: 18px;
+  padding: 36px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* HIGHLIGHTED CARD */
+.feature-card.is-highlighted {
+  background: #eef3f9;
+  border-color: transparent;
+}
+
+/* ICON */
+.feature-icon {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+/* TEXT */
+.feature-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #162b63;
+}
+
+.feature-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4a5568;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features-title {
+    font-size: 36px;
+  }
+}
