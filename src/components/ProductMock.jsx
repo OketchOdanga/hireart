@@ -49,7 +49,7 @@ export default function ProductMock() {
 
           <div
             style={{
-              background: '#f6f7fb',
+              background: '#0d1430ff',
               borderRadius: 12,
               padding: 16,
             }}
